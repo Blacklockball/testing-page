@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<section class="hero">
+  <img id="launch" src="{{ '/assets/launch.png' | relative_url }}" alt="">
+  <div class="intro">
+    <span class="status">Site online</span>
+    <h1>Hello, Pages!</h1>
+    <p>A test site built with <strong>Jekyll</strong> and deployed to <strong>GitHub Pages</strong> using <strong>GitHub Actions</strong>.</p>
+  </div>
+</section>
+<section aria-labelledby="details">
+  <div class="heading">
+    <h2 id="details">Deployment details</h2>
+    <button id="run"><svg viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.85l12 7.5a1 1 0 0 1 0 1.7l-12 7.5a1 1 0 0 1-1.5-.85Z"/></svg>Run checks</button>
+  </div>
+  <div class="cards">
+    <article><div><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg></div>Generator<b>Jekyll {{ jekyll.version }}</b></article>
+    <article><div><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V3m12 6c0 6-7 7-9 8"/></svg></div>Branch<b>{{ site.branch | default: 'Local preview' | escape }}</b></article>
+    <article><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 12h5m10 0h5"/></svg></div>Commit<b>{% if site.commit %}<a href="https://github.com/{{ site.repo }}/commit/{{ site.commit }}">{{ site.commit | slice: 0,7 }} ↗</a>{% else %}Unpublished{% endif %}</b></article>
+    <article><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>Last build<b><time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%b %-d, %H:%M UTC' }}</time></b></article>
+  </div>
+  <div id="results" hidden aria-live="polite"></div>
+</section>
+<script>
+const run = document.querySelector('#run');
+const results = document.querySelector('#results');
+run.onclick = async () => {
+  run.disabled = true;
+  results.hidden = false;
+  results.textContent = 'Checking this build…';
+  const checks = [
+    ['Build matches health.json', async () => {
+      const response = await fetch({{ '/health.json' | relative_url | jsonify }}, {cache:'no-store'});
+      return response.ok && (await response.json()).build === document.querySelector('time').dateTime;
+    }],
+    ['Stylesheet loaded', () => getComputedStyle(run).getPropertyValue('--accent').trim() !== ''],
+    ['Launch image loaded', async () => {await document.querySelector('#launch').decode(); return true;}],
+    ['Display font loaded', async () => (await document.fonts.load('48px Jersey')).length > 0]
+  ];
+  const rows = await Promise.all(checks.map(async ([label, test]) => {
+    let ok = false;
+    try { ok = await test(); } catch {}
+    const row = document.createElement('div');
+    row.className = ok ? 'pass' : 'fail';
+    row.textContent = (ok ? '✓ Pass' : '✕ Fail') + ' · ' + label;
+    return row;
+  }));
+  results.replaceChildren(...rows);
+  run.disabled = false;
+  results.scrollIntoView({block:'nearest', behavior:'smooth'});
+};
+</script>

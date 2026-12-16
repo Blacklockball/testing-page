@@ -1,0 +1,4 @@
+title: PagePilot
+timezone: UTC
+baseurl: ""
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, _build.yml]

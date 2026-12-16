@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ site.title }} · GitHub Pages Test</title>
+  <link rel="icon" href="{{ '/assets/pilot.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="{{ '/' | relative_url }}"><img width="35" src="{{ '/assets/pilot.svg' | relative_url }}" alt="">{{ site.title }}</a>
+    <a class="current" aria-current="page" href="{{ '/' | relative_url }}">Overview</a>
+    <button class="guide" onclick="document.querySelector('#setup').showModal()">Setup guide</button>
+    <a class="github" href="{% if site.repo %}https://github.com/{{ site.repo }}{% else %}https://github.com/features/actions{% endif %}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.5v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub<svg class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+  </nav></header>
+  <main class="wrap">{{ content }}</main>
+  <footer class="wrap"><span>Made with <svg viewBox="0 0 11 9" fill="#fa547a" stroke="none" aria-label="love"><path d="M1 0h3v1h1v1h1V1h1V0h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V1h1Z"/></svg> and Jekyll</span><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages docs <svg class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+  <dialog id="setup" aria-labelledby="setup-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="setup-title">Setup guide</h2>
+    <ol>
+      <li>Push the project to the root of a GitHub repository on <code>main</code>. Include <code>.github/workflows/pages.yml</code>.</li>
+      <li>In <b>Settings → Pages</b>, set the deployment source to <b>GitHub Actions</b>.</li>
+      <li>Under <b>Actions → Deploy Jekyll to GitHub Pages</b>, select <b>Run workflow</b> on <code>main</code>.</li>
+      <li>Open the link from the deploy job and run the checks. Edit <code>index.html</code> and push to test another deployment.</li>
+    </ol>
+  </dialog>
+</body>
+</html>
